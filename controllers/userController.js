@@ -20,7 +20,7 @@ export const createUser = (req, res) => {
     };
     users.push(newUser);
 
-    res.status(201),json({success: true, message: "User added", data: newUser});
+    res.status(201).json({success: true, message: "User added", data: newUser});
 
 }
 
@@ -35,7 +35,7 @@ export const updateUser = (req, res) => {
         return res.status(404).json({success: false, message: "User not found"});
     }
 
-    users[index] = [...users[index], ...newData];
+    users[index] = {...users[index], ...newData};
 
     res.status(200).json({
         success: true,
@@ -58,7 +58,7 @@ export const deleteUser = (req, res) => {
 
     users.splice(index, 1);
 
-    res.json(200).json({
+    res.status(200).json({
         success: true,
         message: "User deleted"
     });

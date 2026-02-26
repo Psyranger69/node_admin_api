@@ -31,7 +31,7 @@ export const updateProduct = (req, res) => {
         return res.status(404).json({success: false, message: "Product not found"});
     }
 
-    products[index] = [...products[index], ...req.body];
+    products[index] = {...products[index], ...req.body};
 
     res.status(200).json({success: true, message: "Product Details Updated", data: products[index]});
 };

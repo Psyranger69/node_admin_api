@@ -1,12 +1,14 @@
 import express from "express";
-import authRoutes from "routes/authRoutes";
-import userRoutes from "routes/userRoutes";
-import productRoutes from "routes/productRoutes";
-import logger from "middleware/logger";
+import cors from "cors";
+import authRoutes from "./routes/authRoutes.js";
+import userRoutes from "./routes/userRoutes.js";
+import productRoutes from "./routes/productRoutes.js";
+import logger from "./middleware/logger.js";
 
 const app = express();
 
-app.use(express.json);
+app.use(cors());
+app.use(express.json());
 app.use(logger);
 
 app.use("/auth", authRoutes);
